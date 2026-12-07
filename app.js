@@ -14,8 +14,8 @@
   function validPostUrl(value) {
     try {
       const url = new URL(value.trim());
-      const host = url.hostname.replace(/^www\\./i, "").toLowerCase();
-      return ["x.com", "twitter.com"].includes(host) && /\\/status\\/\\d+/i.test(url.pathname);
+      const host = url.hostname.replace(/^www\./i, "").toLowerCase();
+      return ["x.com", "twitter.com"].includes(host) && /\/status\/\d+/i.test(url.pathname);
     } catch {
       return false;
     }
