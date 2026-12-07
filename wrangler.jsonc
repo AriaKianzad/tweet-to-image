@@ -4,6 +4,8 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-07",
   "workers_dev": true,
+  // API endpoints: /api/health, /api/post, and /api/image
+
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
