@@ -69,12 +69,13 @@
           <div class="stage">
             <article id="tweet-preview" class="tweet-card" data-template="classic" dir="rtl">
               <div class="author">
-                <div class="avatar">آ</div>
-                <div class="author-name"><b>نام نویسنده</b><span>@username</span></div>
+                <div class="avatar" id="author-avatar">آ</div>
+                <div class="author-name"><b id="author-name">نام نویسنده</b><span id="author-handle">@username</span></div>
                 <strong class="x-small">𝕏</strong>
               </div>
-              <p class="tweet-copy">گاهی مسئله این نیست که یک برند چقدر حرف برای گفتن داره؛ مسئله اینه که بدونه چه حرفی رو باید به چه کسی بگه.</p>
-              <div class="tweet-meta"><span>نمونهٔ نمایشی</span><span>مشاهدۀ پست اصلی ↗</span></div>
+              <p class="tweet-copy" id="tweet-copy">گاهی مسئله این نیست که یک برند چقدر حرف برای گفتن داره؛ مسئله اینه که بدونه چه حرفی رو باید به چه کسی بگه.</p>
+              <div class="tweet-media" id="tweet-media" hidden></div>
+              <div class="tweet-meta"><span id="tweet-date">نمونهٔ نمایشی</span><a id="source-link" href="https://x.com/" target="_blank" rel="noopener noreferrer">مشاهدۀ پست اصلی ↗</a></div>
             </article>
           </div>
           <p class="preview-caption">با انتخاب هر قالب، ظاهر پیش‌نمایش تغییر می‌کنه.</p>
