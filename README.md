@@ -33,7 +33,7 @@ context.font = window.TweetToImageTypography.canvasFont(400, 40);
 
 ## میزبانی
 
-کد در GitHub نگهداری می‌شود. برای داشتن آدرس مستقل و جدا از وب‌سایت شخصی، انتشار نهایی از طریق Cloudflare Pages انجام خواهد شد؛ آدرس پیش‌فرض به شکل `project-name.pages.dev` خواهد بود.
+کد در GitHub نگهداری می‌شود و نسخۀ فعلی با آدرس مستقل Cloudflare Workers در دسترس است: `tweet-to-image.kianzadaria.workers.dev`.
 
 ## نقشهٔ راه
 
