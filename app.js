@@ -1,4 +1,23 @@
 (() => {
+  // Shared typography contract for the website UI and future Canvas exports.
+  const ESTEDAD_FAMILY = '"Estedad"';
+
+  async function ensureEstedadFont(weight = 400) {
+    const descriptor = `${weight} 16px ${ESTEDAD_FAMILY}`;
+    await document.fonts.load(descriptor, "نمونۀ متن فارسی");
+    await document.fonts.ready;
+    if (!document.fonts.check(descriptor, "نمونۀ متن فارسی")) {
+      throw new Error("Estedad font could not be loaded.");
+    }
+    return true;
+  }
+
+  window.TweetToImageTypography = Object.freeze({
+    family: ESTEDAD_FAMILY,
+    ensureLoaded: ensureEstedadFont,
+    canvasFont: (weight, size) => `${weight} ${size}px ${ESTEDAD_FAMILY}`
+  });
+
   const form = document.getElementById("post-form");
   const input = document.getElementById("post-url");
   const message = document.getElementById("form-message");

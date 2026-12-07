@@ -1,8 +1,16 @@
+@font-face {
+  font-family: "Estedad";
+  src: url("./fonts/estedad-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --bg: #10131a; --panel: #171c25; --line: #2b3441;
   --text: #f2f4f7; --muted: #9aa5b3; --subtle: #748091;
-  --accent: #9ee7d2; --font: Estedad, Vazirmatn, Tahoma, Arial, sans-serif;
+  --accent: #9ee7d2; --font: "Estedad", Tahoma, Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 body {

@@ -12,6 +12,19 @@
 
 **توجه:** دریافت اطلاعات واقعی پست از X و دانلود PNG هنوز پیاده‌سازی نشده است.
 
+## تایپوگرافی
+
+فونت اصلی رابط کاربری و خروجی‌های تصویری، Estedad Variable v8.5 است. فایل فونت به‌صورت محلی در `fonts/estedad-variable.woff2` نگهداری می‌شود و برای بارگذاری آن به سرویس خارجی وابسته نیستیم. فایل مجوز SIL Open Font License 1.1 نیز در `fonts/OFL-Estedad.txt` قرار دارد.
+
+برای هر قابلیت تولید تصویر مبتنی بر Canvas، پیش از رسم متن باید فونت آماده شود:
+
+```js
+await window.TweetToImageTypography.ensureLoaded(400);
+context.font = window.TweetToImageTypography.canvasFont(400, 40);
+```
+
+این کار از جایگزین‌شدن ناخواستهٔ فونت در تصویر نهایی جلوگیری می‌کند.
+
 ## فایل‌ها
 
 - `index.html`: ساختار صفحه
