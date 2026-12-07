@@ -124,6 +124,81 @@ function normalizePost(payload, id) {
   };
 }
 
+async function getImageByUrl(value, ctx) {
+  if (typeof value !== "string" || value.length > 2048) {
+    return jsonResponse({ ok: false, error: "invalid_image_url" }, 400);
+  }
+
+  let target;
+  try {
+    target = new URL(value);
+  } catch {
+    return jsonResponse({ ok: false, error: "invalid_image_url" }, 400);
+  }
+
+  if (
+    target.protocol !== "https:" ||
+    target.username ||
+    target.password ||
+    target.port ||
+    !ALLOWED_MEDIA_HOSTS.has(target.hostname.toLowerCase())
+  ) {
+    return jsonResponse({ ok: false, error: "image_host_not_allowed" }, 403);
+  }
+
+  const cache = caches.default;
+  const cacheKey = new Request(
+    "https://tweet-to-image-cache.invalid/v1/image/" + encodeURIComponent(target.toString()),
+    { method: "GET" }
+  );
+  const cached = await cache.match(cacheKey);
+  if (cached) return cached;
+
+  let upstream;
+  try {
+    upstream = await fetch(target.toString(), {
+      method: "GET",
+      headers: { "Accept": "image/avif,image/webp,image/apng,image/jpeg,image/png,image/gif,*/*;q=0.8" }
+    });
+  } catch {
+    return jsonResponse({ ok: false, error: "image_fetch_failed" }, 502);
+  }
+
+  if (!upstream.ok) {
+    return jsonResponse({ ok: false, error: "image_not_available" }, 502);
+  }
+
+  const contentType = (upstream.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
+  const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif"]);
+  if (!allowedTypes.has(contentType)) {
+    return jsonResponse({ ok: false, error: "invalid_image_type" }, 415);
+  }
+
+  const contentLength = Number(upstream.headers.get("Content-Length")) || 0;
+  if (contentLength > 12 * 1024 * 1024) {
+    return jsonResponse({ ok: false, error: "image_too_large" }, 413);
+  }
+
+  const finalUrl = upstream.url ? new URL(upstream.url) : target;
+  if (finalUrl.protocol !== "https:" || !ALLOWED_MEDIA_HOSTS.has(finalUrl.hostname.toLowerCase())) {
+    return jsonResponse({ ok: false, error: "image_redirect_not_allowed" }, 403);
+  }
+
+  const response = new Response(upstream.body, {
+    status: 200,
+    headers: {
+      "Content-Type": contentType,
+      "Cache-Control": "public, max-age=3600",
+      "Access-Control-Allow-Origin": "*",
+      "Cross-Origin-Resource-Policy": "same-origin",
+      "X-Content-Type-Options": "nosniff"
+    }
+  });
+
+  ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  return response;
+}
+
 async function getPostById(id, ctx) {
   const cache = caches.default;
   const cacheKey = new Request(
@@ -215,6 +290,13 @@ export default {
         return jsonResponse({ ok: false, error: "method_not_allowed" }, 405, { Allow: "GET" });
       }
       return jsonResponse({ ok: true, service: "tweet-to-image-api", version: 1 });
+    }
+
+    if (url.pathname === "/api/image") {
+      if (request.method !== "GET") {
+        return jsonResponse({ ok: false, error: "method_not_allowed" }, 405, { Allow: "GET" });
+      }
+      return getImageByUrl(url.searchParams.get("url"), ctx);
     }
 
     if (url.pathname === "/api/post") {

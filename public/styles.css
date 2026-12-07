@@ -121,3 +121,25 @@ footer span:first-child { direction:ltr; font-family:Arial,sans-serif; }
 .primary:disabled { cursor:wait; opacity:.72; transform:none; }
 .tweet-card[data-template="minimal"] .tweet-media img { border-radius:2px; }
 .tweet-card[data-template="story"] .tweet-media img { max-height:230px; }
+
+/* PNG export control */
+.download-button {
+  width:100%;
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  margin-top:17px;
+  border:1px solid #53675f;
+  border-radius:10px;
+  background:#202d29;
+  color:#dff7ed;
+  font-size:12px;
+  font-weight:700;
+  transition:background .2s,border-color .2s,opacity .2s;
+}
+.download-button:hover:not(:disabled) { background:#2a3a34; border-color:#8bcdb7; }
+.download-button:disabled { cursor:not-allowed; opacity:.42; }
+.download-button svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.download-note { min-height:18px; margin:9px 0 0; color:var(--subtle); text-align:center; font-size:10px; line-height:1.8; }
