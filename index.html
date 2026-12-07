@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131a">
+  <meta name="description" content="توییت‌های X را به تصویرهایی خوانا و فارسی‌پسند تبدیل کن.">
+  <title>Tweet to Image | تبدیل توییت به تصویر</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <a class="brand" href="./"><span class="brand-mark">t.</span><span>Tweet to Image</span></a>
+      <span class="header-note"><i></i> ابزار فارسی‌محور برای X</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">از لینک تا تصویر، بدون دردسر</p>
+        <h1>توییت رو به یک <span>تصویر خوش‌خوان</span> تبدیل کن.</h1>
+        <p>لینک پست رو وارد کن، قالب دلخواهت رو انتخاب کن و یک خروجی تمیز و مناسب زبان فارسی بساز.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="editor panel">
+          <div class="section-title">
+            <div><small>مرحلهٔ ۱</small><h2>لینک توییت رو وارد کن</h2></div>
+            <b class="x-logo">𝕏</b>
+          </div>
+          <form id="post-form" novalidate>
+            <label class="sr-only" for="post-url">آدرس توییت</label>
+            <div class="url-field">
+              <input id="post-url" type="url" inputmode="url" placeholder="https://x.com/username/status/..." aria-describedby="url-help form-message">
+              <button id="paste-button" class="paste" type="button">چسباندن</button>
+            </div>
+            <p class="help" id="url-help">لینک پست‌های عمومی در X یا Twitter رو وارد کن.</p>
+            <button class="primary" type="submit">بررسی لینک <span>←</span></button>
+            <p id="form-message" class="message" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="rule"></div>
+
+          <div class="section-title">
+            <div><small>مرحلهٔ ۲</small><h2>قالب تصویر رو انتخاب کن</h2></div>
+            <span class="optional">قابل تغییر</span>
+          </div>
+          <div class="templates" role="group" aria-label="قالب‌های تصویر">
+            <button class="template selected" type="button" data-template="classic" aria-pressed="true">
+              <span class="mini classic"><i></i><i></i><i></i></span><b>کلاسیک</b><small>ساده و آشنا</small>
+            </button>
+            <button class="template" type="button" data-template="minimal" aria-pressed="false">
+              <span class="mini minimal"><i></i><i></i></span><b>مینیمال</b><small>خلوت و متمرکز</small>
+            </button>
+            <button class="template" type="button" data-template="story" aria-pressed="false">
+              <span class="mini story"><i></i><i></i><i></i></span><b>استوری</b><small>عمودی و بلند</small>
+            </button>
+          </div>
+          <p class="notice">این نسخۀ اولیه‌ست. دریافت اطلاعات واقعی توییت و دانلود تصویر در مرحلۀ بعد فعال می‌شه.</p>
+        </div>
+
+        <aside class="preview panel">
+          <div class="section-title">
+            <div><small>پیش‌نمایش</small><h2>نمونهٔ خروجی</h2></div>
+            <span class="sample"><i></i> نمونه</span>
+          </div>
+          <div class="stage">
+            <article id="tweet-preview" class="tweet-card" data-template="classic" dir="rtl">
+              <div class="author">
+                <div class="avatar">آ</div>
+                <div class="author-name"><b>نام نویسنده</b><span>@username</span></div>
+                <strong class="x-small">𝕏</strong>
+              </div>
+              <p class="tweet-copy">گاهی مسئله این نیست که یک برند چقدر حرف برای گفتن داره؛ مسئله اینه که بدونه چه حرفی رو باید به چه کسی بگه.</p>
+              <div class="tweet-meta"><span>نمونهٔ نمایشی</span><span>مشاهدۀ پست اصلی ↗</span></div>
+            </article>
+          </div>
+          <p class="preview-caption">با انتخاب هر قالب، ظاهر پیش‌نمایش تغییر می‌کنه.</p>
+        </aside>
+      </section>
+    </main>
+
+    <footer><span>Tweet to Image</span><span>ساخته‌شده برای خوانایی بهتر فارسی</span></footer>
+  </div>
+</body>
+</html>
